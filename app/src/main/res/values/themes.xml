@@ -1,0 +1,15 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Osnovna tema aplikacije -->
+    <style name="Base.Theme.Belezke" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/primarna</item>
+        <item name="colorOnPrimary">@color/na_primarni</item>
+        <item name="colorPrimaryContainer">@color/primarna_vsebnik</item>
+        <item name="colorOnPrimaryContainer">@color/na_primarni_vsebnik</item>
+        <item name="colorSecondaryContainer">@color/primarna_vsebnik</item>
+        <item name="colorOnSecondaryContainer">@color/na_primarni_vsebnik</item>
+        <item name="android:colorBackground">@color/ozadje</item>
+        <item name="colorSurface">@color/ozadje</item>
+    </style>
+
+    <style name="Theme.Belezke" parent="Base.Theme.Belezke" />
+</resources>

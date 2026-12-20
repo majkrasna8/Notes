@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <group android:checkableBehavior="single">
+        <item
+            android:id="@+id/nav_vsi"
+            android:icon="@drawable/ic_notes"
+            android:title="Vsi zapiski" />
+        <item
+            android:id="@+id/nav_sola"
+            android:icon="@drawable/ic_school"
+            android:title="Šola" />
+        <item
+            android:id="@+id/nav_osebno"
+            android:icon="@drawable/ic_person"
+            android:title="Osebno" />
+        <item
+            android:id="@+id/nav_ideje"
+            android:icon="@drawable/ic_lightbulb"
+            android:title="Ideje" />
+    </group>
+
+    <item android:title="Orodja">
+        <menu>
+            <item
+                android:id="@+id/nav_statistika"
+                android:icon="@drawable/ic_chart"
+                android:title="Statistika" />
+            <item
+                android:id="@+id/nav_izvozi"
+                android:icon="@drawable/ic_export"
+                android:title="Izvozi vse zapiske" />
+            <item
+                android:id="@+id/nav_o_aplikaciji"
+                android:icon="@drawable/ic_info"
+                android:title="O aplikaciji" />
+        </menu>
+    </item>
+
+</menu>

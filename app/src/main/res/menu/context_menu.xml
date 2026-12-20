@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/action_uredi"
+        android:title="Uredi" />
+    <item
+        android:id="@+id/action_pripni"
+        android:title="Pripni na vrh" />
+    <item
+        android:id="@+id/action_barva"
+        android:title="Spremeni barvo" />
+    <item
+        android:id="@+id/action_podvoji"
+        android:title="Podvoji" />
+    <item
+        android:id="@+id/action_deli"
+        android:title="Deli" />
+    <item
+        android:id="@+id/action_kopiraj"
+        android:title="Kopiraj besedilo" />
+    <item
+        android:id="@+id/action_izbrisi"
+        android:title="Izbriši" />
+</menu>

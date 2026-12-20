@@ -1,0 +1,3 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Temni način uporablja isto temo, barve se zamenjajo v values-night/colors.xml -->
+</resources>

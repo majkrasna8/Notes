@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primarna">#C6BFFF</color>
+    <color name="na_primarni">#1F1360</color>
+    <color name="primarna_vsebnik">#3B2EA8</color>
+    <color name="na_primarni_vsebnik">#E4DFFF</color>
+    <color name="ozadje">#141218</color>
+    <color name="vrstica">#2A2541</color>
+    <color name="glava_zacetek">#2A2541</color>
+    <color name="glava_konec">#4B3C8C</color>
+    <color name="obroba_kartice">#1FFFFFFF</color>
+    <color name="besedilo_zapiska">#EDE7F3</color>
+    <color name="besedilo_zapiska_2">#C4BECE</color>
+    <color name="oznaka_ozadje">#26FFFFFF</color>
+
+    <!-- Barve zapiskov za temni način -->
+    <color name="zapisek_0">#221F28</color>
+    <color name="zapisek_1">#4A4019</color>
+    <color name="zapisek_2">#1E4026</color>
+    <color name="zapisek_3">#1C3651</color>
+    <color name="zapisek_4">#4D2433</color>
+    <color name="zapisek_5">#352A57</color>
+</resources>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/action_iskanje"
+        android:icon="@drawable/ic_search"
+        android:title="Išči"
+        app:actionViewClass="androidx.appcompat.widget.SearchView"
+        app:showAsAction="ifRoom|collapseActionView" />
+
+    <item
+        android:id="@+id/action_pogled"
+        android:icon="@drawable/ic_grid"
+        android:title="Prikaži kot mrežo"
+        app:showAsAction="ifRoom" />
+
+    <item
+        android:id="@+id/action_razvrsti"
+        android:icon="@drawable/ic_sort"
+        android:title="Razvrsti"
+        app:showAsAction="ifRoom">
+        <menu>
+            <group android:checkableBehavior="single">
+                <item
+                    android:id="@+id/action_razvrsti_najnovejsi"
+                    android:title="Najnovejši najprej" />
+                <item
+                    android:id="@+id/action_razvrsti_najstarejsi"
+                    android:title="Najstarejši najprej" />
+                <item
+                    android:id="@+id/action_razvrsti_naslov"
+                    android:title="Po naslovu (A–Ž)" />
+            </group>
+        </menu>
+    </item>
+
+    <item
+        android:id="@+id/action_izbrisi_vse"
+        android:title="Izbriši vse v zavihku"
+        app:showAsAction="never" />
+
+</menu>
