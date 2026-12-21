@@ -16,6 +16,12 @@
         app:showAsAction="ifRoom" />
 
     <item
+        android:id="@+id/action_oznake"
+        android:icon="@drawable/ic_tag"
+        android:title="Filtriraj po oznaki"
+        app:showAsAction="ifRoom" />
+
+    <item
         android:id="@+id/action_razvrsti"
         android:icon="@drawable/ic_sort"
         android:title="Razvrsti"

@@ -38,6 +38,7 @@ dependencies {
     implementation(libs.activity)
     implementation(libs.recyclerview)
     implementation(libs.viewpager2)
+    implementation("androidx.biometric:biometric:1.1.0")
     testImplementation(libs.junit)
     androidTestImplementation(libs.espresso.core)
     androidTestImplementation(libs.ext.junit)

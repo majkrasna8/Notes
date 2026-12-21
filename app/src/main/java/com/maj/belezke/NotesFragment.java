@@ -32,6 +32,7 @@ public class NotesFragment extends Fragment {
 
     // Statične (skupne) spremenljivke za iskanje, razvrščanje in način prikaza
     public static String iskanje = "";
+    public static String oznaka = "";
     public static int razvrstitev = NoteStorage.RAZVRSTI_NAJNOVEJSI;
     public static boolean mreza = false;
 
@@ -134,7 +135,7 @@ public class NotesFragment extends Fragment {
             }
         }
 
-        ArrayList<Note> seznam = NoteStorage.vrni(requireContext(), kategorija, iskanje, razvrstitev);
+        ArrayList<Note> seznam = NoteStorage.vrni(requireContext(), kategorija, iskanje, oznaka, razvrstitev);
         adapter.setZapiski(seznam, kategorija == -1);
         recyclerView.setAdapter(adapter);
 
@@ -142,6 +143,8 @@ public class NotesFragment extends Fragment {
             prazno.setVisibility(View.VISIBLE);
             if (iskanje != null && !iskanje.trim().isEmpty()) {
                 txtPrazno.setText("Ni zadetkov za »" + iskanje + "«.");
+            } else if (oznaka != null && !oznaka.trim().isEmpty()) {
+                txtPrazno.setText("Ni zapiskov z oznako " + oznaka + ".");
             } else {
                 txtPrazno.setText("Tukaj še ni zapiskov.\nKlikni »Nov zapisek« in dodaj prvega.");
             }
@@ -188,13 +191,17 @@ public class NotesFragment extends Fragment {
             Intent intent = new Intent(Intent.ACTION_SEND);
             intent.setType("text/plain");
             intent.putExtra(Intent.EXTRA_SUBJECT, izbranZapisek.getNaslov());
-            intent.putExtra(Intent.EXTRA_TEXT, izbranZapisek.getNaslov() + "\n\n" + izbranZapisek.getBesedilo());
+            String besedilo = (izbranZapisek.getBesedilo() != null ? izbranZapisek.getBesedilo() : "")
+                    .replace("[x] ", "☑ ").replace("[ ] ", "☐ ");
+            intent.putExtra(Intent.EXTRA_TEXT, izbranZapisek.getNaslov() + "\n\n" + besedilo);
             startActivity(Intent.createChooser(intent, "Deli zapisek"));
             return true;
         } else if (id == R.id.action_kopiraj) {
             ClipboardManager clipboard = (ClipboardManager) requireContext().getSystemService(Context.CLIPBOARD_SERVICE);
             if (clipboard != null) {
-                String vsebina = izbranZapisek.getNaslov() + "\n" + izbranZapisek.getBesedilo();
+                String besedilo = (izbranZapisek.getBesedilo() != null ? izbranZapisek.getBesedilo() : "")
+                        .replace("[x] ", "☑ ").replace("[ ] ", "☐ ");
+                String vsebina = izbranZapisek.getNaslov() + "\n" + besedilo;
                 ClipData clip = ClipData.newPlainText("Zapisek", vsebina);
                 clipboard.setPrimaryClip(clip);
                 Toast.makeText(requireContext(), "Kopirano v odložišče", Toast.LENGTH_SHORT).show();

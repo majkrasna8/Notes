@@ -119,10 +119,32 @@
                 android:lineSpacingExtra="4dp"
                 android:minLines="10"
                 android:textSize="17sp"
-                app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/locilo" />
+
+            <LinearLayout
+                android:id="@+id/postavkeSeznama"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:orientation="vertical"
+                android:visibility="gone"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/txtBesedilo" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnDodajPostavko"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="+ Dodaj postavko"
+                android:visibility="gone"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/postavkeSeznama" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 

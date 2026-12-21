@@ -10,6 +10,7 @@ import android.view.MenuItem;
 import android.view.SubMenu;
 import android.view.View;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.activity.OnBackPressedCallback;
@@ -186,6 +187,10 @@ public class MainActivity extends AppCompatActivity {
             public void handleOnBackPressed() {
                 if (drawerLayout.isDrawerOpen(GravityCompat.START)) {
                     drawerLayout.closeDrawer(GravityCompat.START);
+                } else if (NotesFragment.oznaka != null && !NotesFragment.oznaka.isEmpty()) {
+                    NotesFragment.oznaka = "";
+                    posodobiPodnaslov();
+                    osveziVse();
                 } else if (viewPager.getCurrentItem() != 0) {
                     viewPager.setCurrentItem(0);
                 } else {
@@ -223,6 +228,62 @@ public class MainActivity extends AppCompatActivity {
             }
         }
         posodobiStevce();
+        posodobiPodnaslov();
+    }
+
+    /**
+     * Posodobi podnaslov v orodni vrstici (Toolbar) glede na aktivni filter oznake.
+     */
+    private void posodobiPodnaslov() {
+        if (getSupportActionBar() != null) {
+            if (NotesFragment.oznaka != null && !NotesFragment.oznaka.isEmpty()) {
+                getSupportActionBar().setSubtitle("Oznaka: " + NotesFragment.oznaka);
+            } else {
+                getSupportActionBar().setSubtitle(null);
+            }
+        }
+    }
+
+    /**
+     * Prikaže dialog za izbiro filtra po oznaki (#hashtag).
+     */
+    private void prikaziDialogZaOznake() {
+        ArrayList<String> vseOznake = NoteStorage.vseOznake(this);
+        if (vseOznake.isEmpty()) {
+            Toast.makeText(this, "Ni še nobene oznake. V besedilo napiši npr. #nujno", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        String[] moznosti = new String[vseOznake.size() + 1];
+        moznosti[0] = "Vsi zapiski (brez filtra)";
+        for (int i = 0; i < vseOznake.size(); i++) {
+            moznosti[i + 1] = vseOznake.get(i);
+        }
+
+        int izbranIndeks = 0;
+        if (NotesFragment.oznaka != null && !NotesFragment.oznaka.isEmpty()) {
+            for (int i = 0; i < vseOznake.size(); i++) {
+                if (vseOznake.get(i).equalsIgnoreCase(NotesFragment.oznaka)) {
+                    izbranIndeks = i + 1;
+                    break;
+                }
+            }
+        }
+
+        new MaterialAlertDialogBuilder(this)
+                .setTitle("Filtriraj po oznaki")
+                .setSingleChoiceItems(moznosti, izbranIndeks, (dialog, which) -> {
+                    if (which == 0) {
+                        NotesFragment.oznaka = "";
+                    } else {
+                        NotesFragment.oznaka = vseOznake.get(which - 1);
+                    }
+                    posodobiPodnaslov();
+                    osveziVse();
+                    dialog.dismiss();
+                })
+                .setNegativeButton("Prekliči", null)
+                .show();
     }
 
     /**
@@ -380,6 +441,9 @@ public class MainActivity extends AppCompatActivity {
             item.setChecked(true);
             osveziVse();
             return true;
+        } else if (id == R.id.action_oznake) {
+            prikaziDialogZaOznake();
+            return true;
         } else if (id == R.id.action_izbrisi_vse) {
             prikaziDialogZaIzbrisVseh();
             return true;
@@ -478,7 +542,9 @@ public class MainActivity extends AppCompatActivity {
         for (Note n : vse) {
             sb.append("[").append(Note.KATEGORIJE[n.getKategorija()]).append("] ");
             sb.append(n.getNaslov().isEmpty() ? "Brez naslova" : n.getNaslov()).append("\n");
-            sb.append(n.getBesedilo()).append("\n");
+            String lepBesedilo = (n.getBesedilo() != null ? n.getBesedilo() : "")
+                    .replace("[x] ", "☑ ").replace("[ ] ", "☐ ");
+            sb.append(lepBesedilo).append("\n");
             sb.append("— ").append(Note.lepDatum(n.getSpremenjen())).append("\n\n");
         }
 

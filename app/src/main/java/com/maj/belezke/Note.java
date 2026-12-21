@@ -6,8 +6,11 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.text.SimpleDateFormat;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.Locale;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
  * Model zapiska, ki vsebuje vse podatke o posameznem zapisku in pomožne metode.
@@ -21,6 +24,7 @@ public class Note {
     private int kategorija; // 0 = Šola, 1 = Osebno, 2 = Ideje
     private int barva;      // indeks barve (0-5)
     private boolean pripet;  // ali je zapisek pripet na vrh
+    private boolean seznam;  // ali je zapisek seznam opravil z odkljukanjem
     private long spremenjen;// čas zadnje spremembe v milisekundah
 
     // Seznam imen kategorij za prikaz v UI
@@ -49,20 +53,29 @@ public class Note {
         this.kategorija = kategorija;
         this.barva = 0;
         this.pripet = false;
+        this.seznam = false;
         this.spremenjen = System.currentTimeMillis();
     }
 
     /**
      * Polni konstruktor za nalaganje iz JSON ali ustvarjanje kopij.
      */
-    public Note(long id, String naslov, String besedilo, int kategorija, int barva, boolean pripet, long spremenjen) {
+    public Note(long id, String naslov, String besedilo, int kategorija, int barva, boolean pripet, boolean seznam, long spremenjen) {
         this.id = id;
         this.naslov = naslov;
         this.besedilo = besedilo;
         this.kategorija = kategorija;
         this.barva = barva;
         this.pripet = pripet;
+        this.seznam = seznam;
         this.spremenjen = spremenjen;
+    }
+
+    /**
+     * Združljivi konstruktor brez polja seznam za stare klice.
+     */
+    public Note(long id, String naslov, String besedilo, int kategorija, int barva, boolean pripet, long spremenjen) {
+        this(id, naslov, besedilo, kategorija, barva, pripet, false, spremenjen);
     }
 
     // Getterji in setterji
@@ -84,6 +97,9 @@ public class Note {
     public boolean isPripet() { return pripet; }
     public void setPripet(boolean pripet) { this.pripet = pripet; }
 
+    public boolean isSeznam() { return seznam; }
+    public void setSeznam(boolean seznam) { this.seznam = seznam; }
+
     public long getSpremenjen() { return spremenjen; }
     public void setSpremenjen(long spremenjen) { this.spremenjen = spremenjen; }
 
@@ -98,10 +114,50 @@ public class Note {
     }
 
     /**
+     * Vrne seznam vseh oznak (#hashtagi), ki se nahajajo v naslovu ali besedilu zapiska.
+     * Oznake so pretvorjene v male črke in brez podvajanja.
+     */
+    public ArrayList<String> vrniOznake() {
+        ArrayList<String> oznake = new ArrayList<>();
+        String skupnoBesedilo = (naslov != null ? naslov : "") + " " + (besedilo != null ? besedilo : "");
+        Pattern pattern = Pattern.compile("#[\\p{L}\\p{N}_]+");
+        Matcher matcher = pattern.matcher(skupnoBesedilo);
+        while (matcher.find()) {
+            String oznaka = matcher.group().toLowerCase(Locale.getDefault());
+            if (!oznake.contains(oznaka)) {
+                oznake.add(oznaka);
+            }
+        }
+        return oznake;
+    }
+
+    /**
+     * Izračuna napredek seznama opravil. Vrne polje {opravljene, vse}.
+     */
+    public int[] napredek() {
+        if (besedilo == null || besedilo.trim().isEmpty()) {
+            return new int[]{0, 0};
+        }
+        int opravljene = 0;
+        int vse = 0;
+        String[] vrstice = besedilo.split("\n");
+        for (String v : vrstice) {
+            String vTrim = v.trim();
+            if (vTrim.startsWith("[x] ")) {
+                opravljene++;
+                vse++;
+            } else if (vTrim.startsWith("[ ] ")) {
+                vse++;
+            }
+        }
+        return new int[]{opravljene, vse};
+    }
+
+    /**
      * Ustvari kopijo zapiska z novim ID-jem (za podvajanje).
      */
     public Note kopija(long novId) {
-        return new Note(novId, naslov, besedilo, kategorija, barva, false, System.currentTimeMillis());
+        return new Note(novId, naslov, besedilo, kategorija, barva, false, seznam, System.currentTimeMillis());
     }
 
     /**
@@ -115,6 +171,7 @@ public class Note {
         o.put("kategorija", kategorija);
         o.put("barva", barva);
         o.put("pripet", pripet);
+        o.put("seznam", seznam);
         o.put("spremenjen", spremenjen);
         return o;
     }
@@ -129,8 +186,9 @@ public class Note {
         int kategorija = o.optInt("kategorija", 0);
         int barva = o.optInt("barva", 0);
         boolean pripet = o.optBoolean("pripet", false);
+        boolean seznam = o.optBoolean("seznam", false);
         long spremenjen = o.optLong("spremenjen", System.currentTimeMillis());
-        return new Note(id, naslov, besedilo, kategorija, barva, pripet, spremenjen);
+        return new Note(id, naslov, besedilo, kategorija, barva, pripet, seznam, spremenjen);
     }
 
     /**

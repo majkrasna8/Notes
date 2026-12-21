@@ -43,16 +43,18 @@ public class NoteStorage {
             zacetni.add(new Note(
                     sedaj + 1,
                     "Test iz matematike",
-                    "Snov: odvodi in integrali\n- ponovi naloge iz zvezka\n- reši vaje iz učbenika str. 112",
+                    "Snov: odvodi in integrali\n- ponovi naloge iz zvezka\n- reši vaje iz učbenika str. 112\n#izpit #nujno",
                     0, 3, false, sedaj - 3600000
             ));
 
-            zacetni.add(new Note(
+            Note nakupovalni = new Note(
                     sedaj + 2,
                     "Nakupovalni seznam",
-                    "mleko\nkruh\njajca\nolje za avto",
+                    "[ ] mleko\n[ ] kruh\n[x] jajca\n[ ] olje za avto\n#trgovina",
                     1, 1, false, sedaj - 7200000
-            ));
+            );
+            nakupovalni.setSeznam(true);
+            zacetni.add(nakupovalni);
 
             shraniVse(context, zacetni);
             return zacetni;
@@ -156,12 +158,31 @@ public class NoteStorage {
     }
 
     /**
-     * Vrne filtrirane in razvrščene zapiske glede na kategorijo, iskalni niz in način razvrščanja.
+     * Zbere vse unikatne oznake (#hashtage) iz vseh zapiskov in jih razvrsti po abecedi.
      */
-    public static ArrayList<Note> vrni(Context context, int kategorija, String iskanje, int razvrstitev) {
+    public static ArrayList<String> vseOznake(Context context) {
+        ArrayList<Note> vse = naloziVse(context);
+        ArrayList<String> oznake = new ArrayList<>();
+        for (Note n : vse) {
+            for (String o : n.vrniOznake()) {
+                if (!oznake.contains(o)) {
+                    oznake.add(o);
+                }
+            }
+        }
+        Collator kolator = Collator.getInstance(Locale.forLanguageTag("sl"));
+        oznake.sort(kolator::compare);
+        return oznake;
+    }
+
+    /**
+     * Vrne filtrirane in razvrščene zapiske glede na kategorijo, iskalni niz, oznako in način razvrščanja.
+     */
+    public static ArrayList<Note> vrni(Context context, int kategorija, String iskanje, String oznaka, int razvrstitev) {
         ArrayList<Note> vse = naloziVse(context);
         ArrayList<Note> filtrirani = new ArrayList<>();
         String isciMalo = (iskanje != null) ? iskanje.trim().toLowerCase(Locale.getDefault()) : "";
+        String isciOznaka = (oznaka != null) ? oznaka.trim().toLowerCase(Locale.getDefault()) : "";
 
         for (Note n : vse) {
             // Filtriranje po kategoriji (-1 pomeni vsi zapiski)
@@ -173,6 +194,12 @@ public class NoteStorage {
                 boolean ujemNaslov = n.getNaslov() != null && n.getNaslov().toLowerCase(Locale.getDefault()).contains(isciMalo);
                 boolean ujemBesedilo = n.getBesedilo() != null && n.getBesedilo().toLowerCase(Locale.getDefault()).contains(isciMalo);
                 if (!ujemNaslov && !ujemBesedilo) {
+                    continue;
+                }
+            }
+            // Filtriranje po oznaki (#hashtag)
+            if (!isciOznaka.isEmpty()) {
+                if (!n.vrniOznake().contains(isciOznaka)) {
                     continue;
                 }
             }
